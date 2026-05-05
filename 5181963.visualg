@@ -1,0 +1,65 @@
+algoritmo "Calculadora_Pro_VisualG"
+
+var
+   precos: vetor [1..5] de real
+   nomes: vetor [1..5] de caractere
+   i: inteiro
+   taxaDesconto, valorFinal: real
+
+// procedimento: Padroniza a identidade visual do programa
+procedimento layoutSistema()
+inicio
+   escreval("---------------------------------------")
+   escreval("      CALCULADORA DE PREÇOS PRO        ")
+   escreval("---------------------------------------")
+fimprocedimento
+
+// função: Processamento matemático com retorno de valor
+funcao aplicarDesconto(precoOriginal, desc: real): real
+inicio
+   retorne precoOriginal - (precoOriginal * (desc / 100))
+fimfuncao
+
+inicio
+   layoutSistema()
+   
+   // Entrada de Dados com Instruções de desconto
+   escreval("Configuração Inicial:")
+   escreva("Informe a porcentagem de desconto (0-100): ")
+   leia(taxaDesconto)
+   escreval("")
+
+   // Preenchendo os vetores
+   para i de 1 ate 5 faca
+      escreval("--- Produto ", i, " ---")
+      escreva("Nome do produto: ")
+      leia(nomes[i])
+      
+      repita
+         escreva("Preço unitário (R$): ")
+         leia(precos[i])
+         
+         se (precos[i] <= 0) entao
+            escreval("ERRO: O preço deve ser maior que zero!")
+         fimse
+      ate (precos[i] > 0)
+   fimpara
+
+   // Saída de Resultados Processados
+   limpatela
+   layoutSistema()
+   escreval("RESUMO DO PROCESSAMENTO (Desconto de ", taxaDesconto:2:1, "%)")
+   escreval("---------------------------------------")
+   
+   para i de 1 ate 5 faca
+      // Chamada da função dentro da saída de dados
+      valorFinal <- aplicarDesconto(precos[i], taxaDesconto)
+      
+      escreval("ITEM: ", nomes[i])
+      escreval("  > Original: R$", precos[i]:2:2)
+      escreval("  > Com Desconto: R$", valorFinal:2:2)
+      escreval("---------------------------------------")
+   fimpara
+
+   escreval("Processamento concluído com sucesso!")
+fimalgoritmo
